@@ -1,0 +1,40 @@
+body {
+    /* background-color: rgb(33, 15, 223); */
+    
+    background-image: url(assets/fundo-pagina.avif);
+    /* Fixa a imagem mesmo com zoom. */
+    background-attachment: fixed;
+
+    /* A imagem cobre toda a página, mantém a proporção. */
+    background-size: cover;
+
+    /* Centraliza a imagem. */
+    background-position: center;
+}
+
+h1 {
+    text-align: center;
+    color: red;
+    font-size: 40px;
+    font-family: Gigi;
+}
+
+p {
+    text-align: justify;
+    color: rgb(154, 83, 159);
+    font-size: 15px;
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    background-color: rgb(103, 103, 187);
+    border-radius: 10px;
+}
+
+a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 5px;
+}
