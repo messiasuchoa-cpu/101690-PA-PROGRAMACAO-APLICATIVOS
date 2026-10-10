@@ -1,6 +1,4 @@
-body {
-    /* background-color: rgb(33, 15, 223); */
-    
+body { 
     background-image: url(assets/fundo-pagina.avif);
     /* Fixa a imagem mesmo com zoom. */
     background-attachment: fixed;
@@ -10,6 +8,9 @@ body {
 
     /* Centraliza a imagem. */
     background-position: center;
+    
+    /* Não deixa repetir a imagem. */
+        background-repeat: no-repeat;
 }
 
 h1 {
