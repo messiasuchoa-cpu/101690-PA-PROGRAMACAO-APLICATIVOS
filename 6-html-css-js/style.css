@@ -1,0 +1,232 @@
+/* RESET DO NAVEGADOR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --ink: #100d0b;
+    --panel: #1c1713;
+    --fire: #ef3b16;
+    --gold: #f2b632;
+    --paper: #f4e9d5;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 48px 20px;
+    overflow-x: hidden;
+    color: var(--paper);
+    background:
+        radial-gradient(ellipse at 50% 105%, rgb(194 49 13 / 30%), transparent 45%),
+        radial-gradient(ellipse at 8% 90%, rgb(239 59 22 / 16%), transparent 32%),
+        linear-gradient(155deg, #211a15 0%, var(--ink) 48%, #170d0a 100%);
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    letter-spacing: 0.04em;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    inset: auto 0 0;
+    height: 38vh;
+    opacity: 0.72;
+    background:
+        radial-gradient(ellipse 7% 78% at 8% 100%, #ffd45c 0 10%, #ff641c 34%, transparent 74%),
+        radial-gradient(ellipse 9% 65% at 23% 100%, #ffb12e 0 12%, #ed3814 38%, transparent 76%),
+        radial-gradient(ellipse 8% 88% at 42% 100%, #ffe06a 0 9%, #ff5718 35%, transparent 72%),
+        radial-gradient(ellipse 10% 70% at 61% 100%, #ffbd3c 0 12%, #e93612 39%, transparent 75%),
+        radial-gradient(ellipse 7% 82% at 79% 100%, #ffdf62 0 10%, #ff5d19 35%, transparent 73%),
+        radial-gradient(ellipse 9% 68% at 94% 100%, #ffb637 0 12%, #e83a13 38%, transparent 76%),
+        linear-gradient(0deg, rgb(148 29 8 / 38%), transparent 82%);
+    filter: blur(9px);
+    animation: flamePulse 3.2s ease-in-out infinite alternate;
+}
+
+body::after {
+    inset: 0;
+    opacity: 0.14;
+    background: repeating-linear-gradient(115deg, transparent 0 90px, rgb(255 191 66 / 16%) 91px, transparent 93px 180px);
+    animation: emberShift 12s linear infinite;
+}
+
+h1 {
+    max-width: 100%;
+    color: var(--gold);
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 3px 0 #7c210f, 0 0 24px rgb(239 59 22 / 55%);
+}
+
+label {
+    margin-top: 16px;
+    color: #e2d2b9;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+}
+
+input,
+button {
+    width: min(100%, 320px);
+    min-height: 48px;
+    border: 1px solid rgb(242 182 50 / 65%);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+input {
+    padding: 0 14px;
+    color: var(--paper);
+    background: #0b0908;
+    text-align: center;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+input::placeholder {
+    color: #8b7c68;
+}
+
+input:focus-visible {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgb(242 182 50 / 18%), 0 0 20px rgb(239 59 22 / 28%);
+}
+
+button {
+    position: relative;
+    isolation: isolate;
+    color: #1a100b;
+    background: linear-gradient(110deg, #f4bd42, #ec591d 75%);
+    border-color: #ffcf57;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 5px 0 #76210f, 0 0 22px rgb(239 59 22 / 30%);
+    transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -30px -14px -8px;
+    opacity: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 14% 55% at 12% 100%, #ffe06a 0 12%, #ff5a18 38%, transparent 74%),
+        radial-gradient(ellipse 16% 72% at 34% 100%, #ffd34e 0 10%, #f13b13 38%, transparent 74%),
+        radial-gradient(ellipse 15% 60% at 59% 100%, #ffe06a 0 12%, #ff5a18 38%, transparent 74%),
+        radial-gradient(ellipse 14% 70% at 84% 100%, #ffd34e 0 10%, #f13b13 38%, transparent 74%);
+    filter: blur(4px);
+    transform: scaleY(0.25);
+    transform-origin: bottom;
+}
+
+.fire-burst::after {
+    animation: buttonFlames 700ms ease-out forwards;
+}
+
+button:hover {
+    filter: brightness(1.16);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #76210f, 0 0 30px rgb(239 59 22 / 48%);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #76210f;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 4px;
+}
+
+#resultado-aqui {
+    width: min(100%, 420px);
+    min-height: 72px;
+    margin-top: 10px;
+    padding: 20px;
+    border: 1px solid rgb(242 182 50 / 42%);
+    border-top: 3px solid var(--fire);
+    border-radius: 4px;
+    background: linear-gradient(145deg, rgb(39 29 22 / 94%), rgb(18 14 12 / 96%));
+    box-shadow: 0 12px 35px rgb(0 0 0 / 38%), inset 0 0 24px rgb(239 59 22 / 6%);
+    text-align: center;
+}
+
+#resultado-aqui h2 {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 1.45rem;
+    text-transform: uppercase;
+}
+
+#resultado-aqui p {
+    padding: 7px 4px;
+    color: #eadbc5;
+    border-bottom: 1px solid rgb(242 182 50 / 14%);
+    font-family: "Trebuchet MS", sans-serif;
+    letter-spacing: 0.03em;
+}
+
+#resultado-aqui p:last-child {
+    border-bottom: 0;
+}
+
+@keyframes flamePulse {
+    from { transform: scaleY(0.88); opacity: 0.38; }
+    to { transform: scaleY(1.08); opacity: 0.65; }
+}
+
+@keyframes emberShift {
+    from { background-position: 0 0; }
+    to { background-position: 180px 0; }
+}
+
+@keyframes buttonFlames {
+    15% { opacity: 1; transform: scaleY(1.08); }
+    65% { opacity: 0.85; transform: scaleY(0.9); }
+    to { opacity: 0; transform: scaleY(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        gap: 14px;
+        padding: 36px 16px;
+    }
+
+    #resultado-aqui {
+        padding: 16px;
+    }
+}
+
