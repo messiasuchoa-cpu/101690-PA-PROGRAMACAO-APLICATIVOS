@@ -1,0 +1,22 @@
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 56px;
+  background: #0d1f44;
+  color: rgba(255, 255, 255, 0.82);
+  border-top: 3px solid var(--senai-red);
+}
+
+.site-footer p {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 18px;
+  }
+}
