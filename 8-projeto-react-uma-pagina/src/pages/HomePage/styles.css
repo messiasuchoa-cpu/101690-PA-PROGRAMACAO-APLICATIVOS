@@ -1,0 +1,90 @@
+main > div {
+  position: relative;
+  width: min(820px, 100%);
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 68px);
+  border: 1px solid rgba(231, 235, 243, 0.92);
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82)),
+    var(--surface);
+  box-shadow: var(--shadow);
+  animation: enter 650ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+main > div::before {
+  content: '';
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: -180px;
+  right: -95px;
+  border: 30px solid rgba(99, 91, 255, 0.055);
+  border-radius: 50%;
+}
+
+main > div::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 78px;
+  height: 5px;
+  border-radius: 0 0 999px 0;
+  background: linear-gradient(90deg, var(--primary), #4fd1c5);
+}
+
+main > div h2 {
+  position: relative;
+  margin: 0 0 24px;
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+
+main > div h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #8a84ff);
+}
+
+main > div p {
+  position: relative;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.08rem);
+  line-height: 1.78;
+}
+
+main > div p + p {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  main > div {
+    border-radius: 20px;
+  }
+
+  main > div h2 {
+    margin-bottom: 20px;
+  }
+}
