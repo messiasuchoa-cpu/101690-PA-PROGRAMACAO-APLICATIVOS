@@ -1,0 +1,119 @@
+.page {
+  min-height: calc(100vh - 170px);
+  display: grid;
+  align-items: center;
+  padding: clamp(64px, 10vw, 120px) clamp(20px, 8vw, 120px);
+}
+
+.page-content {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.page-home {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(125deg, rgba(247, 249, 252, 0.96) 45%, rgba(231, 244, 255, 0.92)),
+    radial-gradient(circle at 80% 30%, #dbeeff, transparent 28rem);
+}
+
+.page-home::after {
+  content: "";
+  position: absolute;
+  width: clamp(260px, 34vw, 520px);
+  aspect-ratio: 1;
+  right: -8%;
+  top: 10%;
+  border: 70px solid rgba(47, 128, 237, 0.07);
+  border-radius: 50%;
+}
+
+.page-home .page-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin-left: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--blue-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  margin-right: 10px;
+  background: var(--blue);
+}
+
+.page-home h1 {
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+
+.page-home p {
+  max-width: 650px;
+  margin-bottom: 34px;
+  color: #61758a;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button-primary {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 12px 28px rgba(47, 128, 237, 0.24);
+}
+
+.button-primary:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(47, 128, 237, 0.30);
+}
+
+.button-secondary {
+  color: var(--navy);
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.button-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 700px) {
+  .page-home {
+    align-items: start;
+  }
+
+  .page-home::after {
+    opacity: 0.6;
+  }
+}
