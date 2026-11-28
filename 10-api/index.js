@@ -54,7 +54,7 @@ sequelize.sync().then(() => {
         console.log(`Servidor rodando em http://localhost:${port}`)
         console.log('Banco de dados conectado!')
     })
-}).catch(() => {
+}).catch((erro) => {
     console.log('Erro ao conectar ao banco de dados...')
     console.log('Encontre o erro: abaixo: \n', erro)
 })
