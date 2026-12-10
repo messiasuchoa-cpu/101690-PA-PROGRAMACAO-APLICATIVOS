@@ -1,0 +1,31 @@
+footer {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px max(20px, calc((100% - 1120px) / 2));
+  color: #aeb9c5;
+  background: var(--navy-dark);
+  border-top: 3px solid var(--red);
+  font-size: 0.82rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p:last-child {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+}

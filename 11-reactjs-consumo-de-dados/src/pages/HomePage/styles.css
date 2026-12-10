@@ -1,0 +1,65 @@
+.home-page {
+  min-height: 470px;
+  display: grid;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(36px, 7vw, 72px);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(100deg, rgba(11, 25, 41, 0.98) 0%, rgba(20, 37, 58, 0.92) 55%, rgba(36, 91, 150, 0.50) 100%);
+  box-shadow: var(--shadow);
+}
+
+.home-page::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  bottom: -180px;
+  width: 440px;
+  height: 440px;
+  border: 58px solid rgba(255, 255, 255, 0.055);
+  border-radius: 50%;
+}
+
+.home-copy {
+  max-width: 590px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--blue-light);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-copy .page-eyebrow {
+  color: #b9d3e8;
+}
+
+.home-copy h1 {
+  max-width: 520px;
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.home-copy p {
+  color: #cbd5df;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    min-height: 390px;
+    align-items: end;
+  }
+}

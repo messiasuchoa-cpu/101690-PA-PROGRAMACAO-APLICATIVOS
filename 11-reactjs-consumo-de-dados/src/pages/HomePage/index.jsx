@@ -2,9 +2,12 @@ import './styles.css'
 
 export default function HomePage() {
   return (
-    <div>
+    <section className="home-page">
+      <div className="home-copy">
+        <span className="page-eyebrow">Sistema de gestão</span>
         <h1>Gestão de clientes</h1>
-        <p>Bem-vindo ao sistem de gestão do SENAI.</p>
-    </div>
+        <p>Bem-vindo ao sistema de gestão do SENAI.</p>
+      </div>
+    </section>
   )
 }

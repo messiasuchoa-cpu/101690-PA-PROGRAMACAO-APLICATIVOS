@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './styles.css'
 import api from '../../services/api'
 
-export default function Cadastrar() {
+export default function CadastrarPage() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
@@ -20,7 +20,7 @@ export default function Cadastrar() {
     // O catch é para capturar o erro e mostrar uma mensagem
     // mais organizada para o usuário.
     try {
-      await api.post('/usuarios', { nome, email, telefone })
+      await api.post('/clientes', { nome, email, telefone })
       setNome('')
       setEmail('')
       setTelefone('')
@@ -33,44 +33,54 @@ export default function Cadastrar() {
 
   // Formulário HTML.
   return (
-    <div>
+    <section className="cadastrar-page">
+      <header className="page-heading">
+        <span className="page-eyebrow">Novo registro</span>
+        <h1>Cadastrar cliente</h1>
+        <p>Preencha os campos abaixo para adicionar um cliente.</p>
+      </header>
 
-      <h1>Cadastrar Cliente</h1>
-      <p>Preencha os campos abaixo:</p>
+      <form className="cadastro-form" onSubmit={cadastrarCliente}>
+        <div className="campo-form">
+          <label htmlFor="nome">Nome completo</label>
+          <input
+            type="text"
+            id='nome'
+            onChange={event => setNome(event.target.value)}
+            placeholder='Ex.: Ana Silva'
+            required
+            value={nome}
+          />
+        </div>
 
-      <form onSubmit={cadastrarCliente}>
-        <label htmlFor="nome">Nome completo</label>
-        <input 
-          type="text" 
-          id='nome' 
-          onChange={event => setNome(event.target.value)}
-          placeholder='Ex.: Ana Silva'
-          required
-          value={nome}
-        />
+        <div className="campo-form">
+          <label htmlFor="email">E-mail</label>
+          <input
+            type="email"
+            id='email'
+            onChange={event => setEmail(event.target.value)}
+            placeholder='Ex.: ana@email.com'
+            required
+            value={email}
+          />
+        </div>
 
-        <label htmlFor="email">E-mail</label>
-        <input 
-          type="email" 
-          id='email' 
-          onChange={event => setEmail(event.target.value)}
-          placeholder='Ex.: ana@email.com'
-          required
-          value={email}
-        />
+        <div className="campo-form">
+          <label htmlFor="telefone">Telefone</label>
+          <input
+            type="tel"
+            id='telefone'
+            onChange={event => setTelefone(event.target.value)}
+            placeholder='Ex.: 71 98946-4547'
+            required
+            value={telefone}
+          />
+        </div>
 
-        <label htmlFor="telefone">Telefone</label>
-        <input 
-          type="telefone" 
-          id='telefone' 
-          onChange={event => setTelefone(event.target.value)}
-          placeholder='Ex.: 71 98946-4547'
-          required
-          value={telefone}
-        />
-
-        <button type='submit'>Cadastrar</button>
+        <button type='submit'>Cadastrar cliente</button>
+        {mensagem && <p className="form-message success" role="status">{mensagem}</p>}
+        {erro && <p className="form-message error" role="alert">{erro}</p>}
       </form>
-    </div>
+    </section>
   )
 }

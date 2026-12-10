@@ -3,17 +3,33 @@
     {
       "nome": "Ana Silva",
       "email": "ana@gmail.com",
-      "telefone": "71 6546213"
+      "telefone": "71 6546213",
+      "id": "E078Lzq8NMY"
     },
     {
       "nome": "Marta Santos",
       "email": "marta@gmail.com",
-      "telefone": "71 4165132"
+      "telefone": "71 4165132",
+      "id": "J3PW2rsJaUI"
     },
     {
       "nome": "José Santana",
       "email": "jose@gmail.com",
-      "telefone": "71 1651351"
+      "telefone": "71 1651351",
+      "id": "OuIHAk7QwBw"
+    },
+    {
+      "nome": "MARIO",
+      "email": "mario@gmail.com",
+      "telefone": "4654654",
+      "id": "wuLNmjLWs1Q"
+    },
+    {
+      "nome": "MARIANA",
+      "email": "mariana@gmail.com",
+      "telefone": "3164135148",
+      "id": "ymxL7-bBoqM"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
