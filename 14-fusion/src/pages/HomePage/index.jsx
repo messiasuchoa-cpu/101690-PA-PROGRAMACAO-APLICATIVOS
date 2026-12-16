@@ -1,5 +1,5 @@
 import './styles.css'
-import piraoImage from '../../assets/pirao.png'
+import piraoImage from '../../assets/pirao-1080.jpg'
 import promoImage from '../../assets/image-4.jpg'
 
 const dishes = [
